@@ -1,43 +1,106 @@
 import { useState, useEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
+import { smoothScrollToSection, isSmoothScrolling } from '../../utils/smoothScroll';
 import './Header.css';
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Services', href: '#services' },
-  { label: 'About Me', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About me', href: '#home', sectionId: 'home' },
+  { label: 'Projects', href: '#projects', sectionId: 'projects' },
+  { label: 'Experience', href: '#experience', sectionId: 'experience' },
+  { label: 'Services', href: '#services', sectionId: 'services' },
+  { label: 'Journey', href: '#about', sectionId: 'about' },
+  { label: 'Contact', href: '#contact', sectionId: 'contact' },
 ];
+
+function getSystemTheme() {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
 
 export default function Header() {
   const themeTransitionTimer = useRef(null);
+  const viewTransitionRef = useRef(null);
+  const lastScrollY = useRef(0);
+
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isScrollingUp, setIsScrollingUp] = useState(true);
   const [isHoverNearTop, setIsHoverNearTop] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
 
   const [theme, setTheme] = useState(() => {
-    return (
-      document.documentElement.getAttribute('data-theme') ||
-      localStorage.getItem('theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-    );
+    const attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'light' || attr === 'dark') return attr;
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      // Ignore storage access errors
+    }
+    return getSystemTheme();
   });
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
+    const root = document.documentElement;
+    root.setAttribute('data-theme', theme);
+    root.classList.toggle('dark', theme === 'dark');
   }, [theme]);
 
-  const viewTransitionRef = useRef(null);
+  // Keep in sync with OS scheme changes (when unpinned) and cross-tab storage updates
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const handleSystemChange = (e) => {
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') return;
+      } catch {
+        // Ignore
+      }
+      setTheme(e.matches ? 'dark' : 'light');
+    };
+
+    const handleStorage = (e) => {
+      if (e.key !== 'theme') return;
+      const next = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : getSystemTheme();
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) {
+        meta.content = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : 'light dark';
+      }
+      setTheme(next);
+    };
+
+    mediaQuery.addEventListener('change', handleSystemChange);
+    window.addEventListener('storage', handleStorage);
+    return () => {
+      mediaQuery.removeEventListener('change', handleSystemChange);
+      window.removeEventListener('storage', handleStorage);
+    };
+  }, []);
 
   const toggleTheme = () => {
     const nextTheme = theme === 'light' ? 'dark' : 'light';
+    const systemTheme = getSystemTheme();
     const root = document.documentElement;
+    const meta = document.querySelector('meta[name="color-scheme"]');
+
+    const persistPreference = () => {
+      try {
+        if (nextTheme === systemTheme) {
+          localStorage.removeItem('theme');
+          if (meta) meta.content = 'light dark';
+        } else {
+          localStorage.setItem('theme', nextTheme);
+          if (meta) meta.content = nextTheme;
+        }
+      } catch {
+        if (meta) meta.content = nextTheme;
+      }
+    };
 
     const applyTheme = () => {
+      persistPreference();
       root.setAttribute('data-theme', nextTheme);
-      // flushSync so React updates the toggle icon inside the same snapshot
+      root.classList.toggle('dark', nextTheme === 'dark');
       flushSync(() => setTheme(nextTheme));
     };
 
@@ -45,11 +108,8 @@ export default function Header() {
       typeof document.startViewTransition === 'function' &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // PREFERRED PATH: the browser screenshots the old theme and the new theme
-    // and cross-fades the two images. No element animates individually, so the
-    // cost no longer depends on how many elements a section has.
     if (canUseViewTransition) {
-      root.classList.add('theme-vt'); // turns off per-element transitions (App.css)
+      root.classList.add('theme-vt');
       const transition = document.startViewTransition(applyTheme);
       viewTransitionRef.current = transition;
       transition.finished
@@ -62,29 +122,54 @@ export default function Header() {
       return;
     }
 
-    // FALLBACK (older browsers / reduced motion): per-element transitions
     root.classList.add('theme-switching');
     window.clearTimeout(themeTransitionTimer.current);
     themeTransitionTimer.current = window.setTimeout(() => {
       root.classList.remove('theme-switching');
-    }, 500);
+    }, 320);
 
     applyTheme();
   };
 
   useEffect(() => {
-    // Only dispatch state update if scrolled threshold state actually changed[cite: 19]
     const handleScroll = () => {
-      const scrolled = window.scrollY > 100;
+      const currentY = window.scrollY;
+      const scrolled = currentY > 64;
       setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+
+      if (Math.abs(currentY - lastScrollY.current) > 6) {
+        const goingUp = currentY < lastScrollY.current || currentY <= 80;
+        setIsScrollingUp((prev) => (prev !== goingUp ? goingUp : prev));
+        lastScrollY.current = currentY;
+      }
+
+      // Update active pill based on scroll position (locked during programmatic glide)
+      if (!isSmoothScrolling()) {
+        const atBottom =
+          window.innerHeight + currentY >= document.documentElement.scrollHeight - 48;
+        if (atBottom) {
+          const lastSection = NAV_LINKS[NAV_LINKS.length - 1].sectionId;
+          setActiveSection((prev) => (prev !== lastSection ? lastSection : prev));
+        } else {
+          const probeY = currentY + window.innerHeight * 0.3;
+          let currentSection = 'home';
+          for (const link of NAV_LINKS) {
+            const el = document.getElementById(link.sectionId);
+            if (el && el.offsetTop <= probeY) {
+              currentSection = link.sectionId;
+            }
+          }
+          setActiveSection((prev) => (prev !== currentSection ? currentSection : prev));
+        }
+      }
     };
 
-    // Only dispatch state update if 80px boundary state actually changed[cite: 19]
     const handleMouseMove = (e) => {
-      const nearTop = e.clientY <= 80;
+      const nearTop = e.clientY <= 84;
       setIsHoverNearTop((prev) => (prev !== nearTop ? nearTop : prev));
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
@@ -98,60 +183,48 @@ export default function Header() {
     e.preventDefault();
     setIsMenuOpen(false);
 
-    const targetElement = document.querySelector(targetId);
-    if (!targetElement) return;
-
-    const headerOffset = 20;
-    const startPosition = window.scrollY || window.pageYOffset;
-    const targetPosition =
-      targetElement.getBoundingClientRect().top + startPosition - headerOffset;
-    const distance = targetPosition - startPosition;
-
-    const duration = 500;
-    const startTime = performance.now();
-    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
-
-    const step = (currentTime) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const easeProgress = easeOutCubic(progress);
-
-      window.scrollTo(0, startPosition + distance * easeProgress);
-
-      if (elapsed < duration) {
-        requestAnimationFrame(step);
-      }
-    };
-
-    requestAnimationFrame(step);
+    const cleanId = targetId.replace('#', '');
+    setActiveSection(cleanId);
+    smoothScrollToSection(targetId);
   };
 
-  const isHeaderVisible = !isScrolled || isHoverNearTop || isMenuOpen;
+  const isHeaderVisible = !isScrolled || isScrollingUp || isHoverNearTop || isMenuOpen;
 
   return (
-    <header className={`site-header ${isScrolled ? 'is-scrolled' : ''} ${!isHeaderVisible ? 'header-hidden' : ''}`}>
+    <header
+      className={`site-header ${isScrolled ? 'is-scrolled' : ''} ${!isHeaderVisible ? 'header-hidden' : ''}`}
+    >
       <div className="header-inner">
+        {/* LEFT: BRAND WORDMARK */}
         <a
           href="#home"
           className="logo"
           onClick={(e) => handleNavClick(e, '#home')}
         >
-          codebypat
+          <span className="logo-text">&lt;/&gt; codebypat.</span>
         </a>
 
-        <nav className={`nav ${isMenuOpen ? 'is-open' : ''}`}>
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="nav-link"
-              onClick={(e) => handleNavClick(e, link.href)}
-            >
-              {link.label}
-            </a>
-          ))}
+        {/* CENTER: CAPSULE PILL NAV */}
+        <nav className={`nav ${isMenuOpen ? 'is-open' : ''}`} aria-label="Primary navigation">
+          <div className="nav-pill-shell">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.sectionId;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={`nav-link ${isActive ? 'is-active' : ''}`}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </div>
         </nav>
 
+        {/* RIGHT: THEME TOGGLE & COLLABORATE PILL CTA */}
         <div className="header-actions">
           <button
             className={`theme-toggle ${theme === 'dark' ? 'is-dark' : ''}`}
@@ -170,6 +243,19 @@ export default function Header() {
               </svg>
             </span>
           </button>
+
+          <a
+            href="#contact"
+            className="header-collab-btn"
+            onClick={(e) => handleNavClick(e, '#contact')}
+          >
+            <span>Let&apos;s Collaborate</span>
+            <span className="header-collab-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 17L17 7M9 7h8v8" />
+              </svg>
+            </span>
+          </a>
 
           <button
             className={`menu-toggle ${isMenuOpen ? 'is-active' : ''}`}

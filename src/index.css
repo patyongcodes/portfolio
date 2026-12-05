@@ -1,26 +1,38 @@
 :root {
-  /* Light Mode Tokens */
-  --color-primary: #4d4df9;
-  --color-primary-hover: #3d3de0;
-  --color-ink: #221515;
-  --color-body: #4a4444;
-  --color-bg: #ffffff;
-  --color-card: #f8f9fa;
-  --color-border: #e2e8f0;
-
   --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Shared timing token for consistent theme morphing */
-  --theme-transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-                      color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-                      border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-                      box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-                      fill 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-                      stroke 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Light Mode Palette */
+  --color-bg-light: #ffffff;
+  --color-ink-light: #0d111f;
+  --color-body-light: #525866;
+  --color-subtle-light: #6b7280;
+  --color-card-light: #f8fafc;
+  --color-border-light: #e2e8f0;
+  --color-primary-light: #4f46e5;
+  --color-primary-hover-light: #4338ca;
 
-  color-scheme: light;
-  color: var(--color-ink);
-  background: var(--color-bg);
+  /* Dark Mode Palette */
+  --color-bg-dark: #0b1120;
+  --color-ink-dark: #f8fafc;
+  --color-body-dark: #94a3b8;
+  --color-subtle-dark: #64748b;
+  --color-card-dark: #151f32;
+  --color-border-dark: #1e293b;
+  --color-primary-dark: #6366f1;
+  --color-primary-hover-dark: #818cf8;
+
+  /* Active Semantic Tokens (default to light, adapt via OS or explicit override) */
+  --color-bg: var(--color-bg-light);
+  --color-ink: var(--color-ink-light);
+  --color-body: var(--color-body-light);
+  --color-subtle: var(--color-subtle-light);
+  --color-card: var(--color-card-light);
+  --color-border: var(--color-border-light);
+  --color-primary: var(--color-primary-light);
+  --color-primary-hover: var(--color-primary-hover-light);
+
+  color-scheme: light dark;
+  accent-color: var(--color-primary);
   font-family: var(--font-sans);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -28,54 +40,94 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Dark Mode Overrides */
-[data-theme='dark'] {
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-bg: var(--color-bg-dark);
+    --color-ink: var(--color-ink-dark);
+    --color-body: var(--color-body-dark);
+    --color-subtle: var(--color-subtle-dark);
+    --color-card: var(--color-card-dark);
+    --color-border: var(--color-border-dark);
+    --color-primary: var(--color-primary-dark);
+    --color-primary-hover: var(--color-primary-hover-dark);
+  }
+}
+
+:root[data-theme='light'],
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+  --color-bg: var(--color-bg-light);
+  --color-ink: var(--color-ink-light);
+  --color-body: var(--color-body-light);
+  --color-subtle: var(--color-subtle-light);
+  --color-card: var(--color-card-light);
+  --color-border: var(--color-border-light);
+  --color-primary: var(--color-primary-light);
+  --color-primary-hover: var(--color-primary-hover-light);
+}
+
+:root[data-theme='dark'],
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
   color-scheme: dark;
-  --color-primary: #6366f1;
-  --color-primary-hover: #818cf8;
-  --color-ink: #f8fafc;
-  --color-body: #cbd5e1;
-  --color-bg: #0f172a;
-  --color-card: #1e293b;
-  --color-border: #334155;
+  --color-bg: var(--color-bg-dark);
+  --color-ink: var(--color-ink-dark);
+  --color-body: var(--color-body-dark);
+  --color-subtle: var(--color-subtle-dark);
+  --color-card: var(--color-card-dark);
+  --color-border: var(--color-border-dark);
+  --color-primary: var(--color-primary-dark);
+  --color-primary-hover: var(--color-primary-hover-dark);
 }
 
-* {
-  box-sizing: border-box;
+@supports (color: light-dark(white, black)) {
+  :root {
+    --color-bg: light-dark(var(--color-bg-light), var(--color-bg-dark));
+    --color-ink: light-dark(var(--color-ink-light), var(--color-ink-dark));
+    --color-body: light-dark(var(--color-body-light), var(--color-body-dark));
+    --color-subtle: light-dark(var(--color-subtle-light), var(--color-subtle-dark));
+    --color-card: light-dark(var(--color-card-light), var(--color-card-dark));
+    --color-border: light-dark(var(--color-border-light), var(--color-border-dark));
+    --color-primary: light-dark(var(--color-primary-light), var(--color-primary-dark));
+    --color-primary-hover: light-dark(var(--color-primary-hover-light), var(--color-primary-hover-dark));
+  }
 }
 
-/* Apply unified theme transition across all UI elements */
-body,
 *,
 *::before,
 *::after {
-  transition: var(--theme-transition);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
 }
 
 body {
-  margin: 0;
-  color: var(--color-ink);
-  background: var(--color-bg);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--color-bg);
+  color: var(--color-body);
+  overflow-x: hidden;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-sans);
   color: var(--color-ink);
-  margin: 0;
 }
 
 p {
-  margin: 0;
   color: var(--color-body);
 }
 
-/* Keep entrance stagger delays from making theme changes feel uneven. */
-html.theme-switching .reveal-on-scroll,
-html.theme-switching .project-card,
-html.theme-switching .certification-row,
-html.theme-switching .interest-card,
-html.theme-switching .footer-col {
-  transition-delay: 0s !important;
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 a {
@@ -84,5 +136,14 @@ a {
 }
 
 button {
-  font-family: var(--font-sans);
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
 }

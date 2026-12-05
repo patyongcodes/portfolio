@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import emailjs from '@emailjs/browser';
 import './ServiceModal.css';
 
@@ -9,13 +9,84 @@ const EMAILJS_PUBLIC_KEY = 'vyI92rZeZimYN6_Ud';
 export default function ServiceModal({ isOpen, onClose, serviceName = 'General Inquiry' }) {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const dialogRef = useRef(null);
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (isOpen) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [isOpen]);
+
+  const resetAndClose = () => {
+    setSubmitted(false);
+    setLoading(false);
+    setErrorMessage('');
+    setFormData({ name: '', email: '', message: '' });
+    onClose();
+  };
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const handleClose = () => {
+      dialog.returnValue = '';
+      setSubmitted(false);
+      setLoading(false);
+      setErrorMessage('');
+      setFormData({ name: '', email: '', message: '' });
+      onClose();
+    };
+
+    dialog.addEventListener('close', handleClose);
+
+    let cleanupLightDismiss = null;
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const isOutside = (e) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      const onPointerDown = (e) => {
+        if (e.target !== dialog) {
+          pressedOutside = false;
+          return;
+        }
+        pressedOutside = isOutside(e);
+      };
+      const onPointerUp = (e) => {
+        if (pressedOutside && e.target === dialog && isOutside(e)) {
+          dialog.close();
+        }
+        pressedOutside = false;
+      };
+      dialog.addEventListener('pointerdown', onPointerDown);
+      dialog.addEventListener('pointerup', onPointerUp);
+      cleanupLightDismiss = () => {
+        dialog.removeEventListener('pointerdown', onPointerDown);
+        dialog.removeEventListener('pointerup', onPointerUp);
+      };
+    }
+
+    return () => {
+      dialog.removeEventListener('close', handleClose);
+      if (cleanupLightDismiss) cleanupLightDismiss();
+    };
+  }, [onClose]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMessage('');
 
     const templateParams = {
       name: formData.name,
@@ -43,106 +114,154 @@ export default function ServiceModal({ isOpen, onClose, serviceName = 'General I
         },
         (error) => {
           setLoading(false);
-          alert('Failed to send email. Check browser console.');
+          setErrorMessage(
+            'Unable to send inquiry right now. Please try again or email patrick.carpio1604@gmail.com directly.'
+          );
           console.error('EmailJS Error:', error);
         }
       );
   };
 
-  const handleClose = () => {
-    setSubmitted(false);
-    setLoading(false);
-    setFormData({ name: '', email: '', message: '' });
-    onClose();
-  };
-
   return (
-    <div className="modal-overlay" onClick={handleClose}>
-      <div className="modal-card" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
-        <button className="modal-close-btn" onClick={handleClose} aria-label="Close modal">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
+    <dialog
+      ref={dialogRef}
+      className="service-dialog"
+      closedby="any"
+      aria-labelledby="smod-title"
+    >
+      {isOpen && (
+        <div className="smod-card">
+          {!submitted ? (
+            <>
+              <header className="smod-header">
+                <div className="smod-header-glow" aria-hidden="true" />
 
-        {!submitted ? (
-          <>
-            <div className="modal-header">
-              <span className="modal-badge">Service Request</span>
-              <h3 className="modal-service-title">{serviceName}</h3>
-              <p className="modal-subtitle">Send a quick message to discuss scope, timeline, or pricing.</p>
-            </div>
+                <button
+                  type="button"
+                  className="smod-close-btn"
+                  onClick={resetAndClose}
+                  aria-label="Close service inquiry dialog"
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
 
-            <form onSubmit={handleSubmit} className="modal-form">
-              <div className="form-group">
-                <label htmlFor="modal-name">
-                  Your Name <span className="required-star">*</span>
-                </label>
-                <input
-                  id="modal-name"
-                  type="text"
-                  required
-                  placeholder="e.g. Jane Doe"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                />
-              </div>
+                <span className="smod-badge">Project Inquiry</span>
+                <h1 id="smod-title" className="smod-title">{serviceName}</h1>
+                <p className="smod-subtitle">
+                  Share your goals, timeline, or idea. I&apos;ll review and reply within 24 hours.
+                </p>
+              </header>
 
-              <div className="form-group">
-                <label htmlFor="modal-email">
-                  Work Email <span className="required-star">*</span>
-                </label>
-                <input
-                  id="modal-email"
-                  type="email"
-                  required
-                  placeholder="jane@company.com"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="modal-message">Project Scope / Budget (Optional)</label>
-                <textarea
-                  id="modal-message"
-                  rows="3"
-                  placeholder="Briefly describe your goals, required timeline, or details..."
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                />
-              </div>
-
-              <button type="submit" className="modal-submit-btn" disabled={loading}>
-                {loading ? (
-                  <span className="btn-loading">
-                    <span className="spinner"></span> Sending...
-                  </span>
-                ) : (
-                  'Send Inquiry'
+              <form
+                onSubmit={handleSubmit}
+                method="POST"
+                aria-labelledby="smod-title"
+                className="smod-form"
+              >
+                {errorMessage && (
+                  <div className="smod-error-banner" role="alert">
+                    {errorMessage}
+                  </div>
                 )}
-              </button>
-            </form>
-          </>
-        ) : (
-          <div className="modal-success">
-            <div className="success-icon-wrapper">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            </div>
-            <h3 className="success-title">Inquiry Sent</h3>
-            <p className="success-desc">
-              Thanks for reaching out about <strong>{serviceName}</strong>. I'll review your request and get back to you within 24 hours.
-            </p>
 
-            <button onClick={handleClose} className="modal-submit-btn">
-              Done
-            </button>
-          </div>
-        )}
-      </div>
-    </div>
+                <div className="smod-field">
+                  <label htmlFor="smod-name">
+                    Full Name <span className="smod-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="smod-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    enterKeyHint="next"
+                    required
+                    autoFocus
+                    placeholder="e.g. Jane Doe"
+                    value={formData.name}
+                    onChange={(e) => {
+                      if (errorMessage) setErrorMessage('');
+                      setFormData({ ...formData, name: e.target.value });
+                    }}
+                  />
+                </div>
+
+                <div className="smod-field">
+                  <label htmlFor="smod-email">
+                    Work Email <span className="smod-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="smod-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    enterKeyHint="next"
+                    required
+                    placeholder="jane@company.com"
+                    value={formData.email}
+                    onChange={(e) => {
+                      if (errorMessage) setErrorMessage('');
+                      setFormData({ ...formData, email: e.target.value });
+                    }}
+                  />
+                </div>
+
+                <div className="smod-field">
+                  <label htmlFor="smod-message">Project Scope &amp; Timeline (Optional)</label>
+                  <textarea
+                    id="smod-message"
+                    name="message"
+                    rows="3"
+                    placeholder="Tell me what you're building, target launch window, or key features..."
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  />
+                </div>
+
+                <button type="submit" className="smod-submit-pill" disabled={loading}>
+                  <span>{loading ? 'Sending Inquiry...' : 'Send Inquiry'}</span>
+                  <span className="smod-submit-circle" aria-hidden="true">
+                    {loading ? (
+                      <span className="smod-spinner" />
+                    ) : (
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M7 17L17 7M9 7h8v8" />
+                      </svg>
+                    )}
+                  </span>
+                </button>
+              </form>
+            </>
+          ) : (
+            <div className="smod-success" role="status">
+              <div className="smod-header-glow" aria-hidden="true" />
+              <div className="smod-success-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <h1 id="smod-title" className="smod-success-title">Inquiry Sent</h1>
+              <p className="smod-success-desc">
+                Thanks for reaching out about <strong>{serviceName}</strong>. I&apos;ll review your details and get back to you within 24 hours.
+              </p>
+
+              <button type="button" onClick={resetAndClose} className="smod-submit-pill">
+                <span>Back to Portfolio</span>
+                <span className="smod-submit-circle" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </dialog>
   );
 }

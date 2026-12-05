@@ -1,52 +1,140 @@
+/* =========================================================
+   HERO-THEMED CONTACT SECTION
+   ========================================================= */
 .contact {
+  --cnt-surface: rgba(255, 255, 255, 0.86);
+  --cnt-border: rgba(15, 23, 42, 0.085);
+  --cnt-pill-bg: rgba(15, 23, 42, 0.05);
+  --cnt-shadow: 0 10px 28px -12px rgba(13, 17, 31, 0.07);
+  --cnt-hover-shadow: 0 20px 44px -12px rgba(13, 17, 31, 0.14);
+  --cnt-glow-cool: rgba(156, 212, 255, 0.52);
+  --cnt-glow-warm: rgba(254, 215, 168, 0.52);
+
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   background-color: var(--color-bg);
-  padding: 85px 20.4px;
   color: var(--color-ink);
-  box-sizing: border-box;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  padding: 100px 24px 112px;
+}
+
+:root[data-theme='dark'] .contact {
+  --cnt-surface: rgba(16, 24, 41, 0.88);
+  --cnt-border: rgba(255, 255, 255, 0.09);
+  --cnt-pill-bg: rgba(255, 255, 255, 0.065);
+  --cnt-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.45);
+  --cnt-hover-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.65);
+  --cnt-glow-cool: rgba(56, 189, 248, 0.16);
+  --cnt-glow-warm: rgba(251, 146, 60, 0.13);
+}
+
+/* AMBIENT DRIFTING GLOW LAYER */
+.contact-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 88%, transparent 100%);
+}
+
+.contact-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(84px);
+  will-change: transform;
+}
+
+.contact-glow-left {
+  top: 8%;
+  left: -10%;
+  width: clamp(380px, 50vw, 720px);
+  height: clamp(360px, 46vw, 640px);
+  background: radial-gradient(circle, var(--cnt-glow-cool) 0%, transparent 72%);
+  animation: contactGlowDriftLeft 16s ease-in-out infinite alternate;
+}
+
+.contact-glow-right {
+  bottom: 4%;
+  right: -10%;
+  width: clamp(380px, 50vw, 720px);
+  height: clamp(360px, 46vw, 640px);
+  background: radial-gradient(circle, var(--cnt-glow-warm) 0%, transparent 72%);
+  animation: contactGlowDriftRight 19s ease-in-out infinite alternate;
+}
+
+@keyframes contactGlowDriftLeft {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(34px, 22px, 0) scale(1.06); }
+}
+
+@keyframes contactGlowDriftRight {
+  0% { transform: translate3d(0, 0, 0) scale(1.02); }
+  100% { transform: translate3d(-36px, -20px, 0) scale(0.96); }
+}
+
+/* SCROLL REVEAL */
+.contact .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.88s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.88s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .contact-wrapper {
-  max-width: 935px;
+  width: min(100%, 1080px);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 54.4px;
-  align-items: start;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 56px;
+  align-items: center;
 }
 
-/* 1. LEFT SIDE - CONTENT */
+/* =========================================================
+   LEFT COLUMN: AVAILABILITY PILL, HEADLINE & SOCIALS
+   ========================================================= */
 .contact-left {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  text-align: left;
 }
 
-/* REFINED AVAILABILITY INDICATOR */
-.availability-indicator {
+.availability-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8.5px;
-  padding: 5.1px 11.9px 5.1px 10.2px;
-  background-color: var(--color-card);
-  border: 1px solid var(--color-border);
+  gap: 9px;
+  padding: 6px 14px 6px 11px;
+  background: var(--cnt-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--cnt-border);
   border-radius: 999px;
-  margin-bottom: 23.8px;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 10px rgba(13, 17, 31, 0.04);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  color: var(--color-body);
 }
 
 .indicator-dot-wrapper {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 6.8px;
-  height: 6.8px;
+  width: 8px;
+  height: 8px;
 }
 
 .indicator-dot {
-  width: 6.8px;
-  height: 6.8px;
+  width: 7px;
+  height: 7px;
   background-color: #10b981;
   border-radius: 50%;
   position: relative;
@@ -59,48 +147,100 @@
   height: 100%;
   background-color: #10b981;
   border-radius: 50%;
-  animation: statusPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  opacity: 0.6;
+  animation: statusPulse 2.1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 @keyframes statusPulse {
   0% {
     transform: scale(1);
-    opacity: 0.8;
+    opacity: 0.75;
   }
-  70%, 100% {
+  75%, 100% {
     transform: scale(2.6);
     opacity: 0;
   }
 }
 
-.indicator-text {
-  font-size: 10.2px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: var(--color-body);
-  text-transform: uppercase;
-}
-
 .contact-title {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 44.2px;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-size: clamp(2.1rem, 4.3vw, 3.2rem);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.042em;
   color: var(--color-ink);
-  margin: 0 0 17px 0;
+  margin: 0 0 18px;
+  text-wrap: balance;
 }
 
 .contact-subtitle {
-  font-size: 12.75px;
-  line-height: 1.75;
-  color: var(--color-body);
   margin: 0;
-  max-width: 408px;
+  max-width: 470px;
+  font-size: clamp(0.9rem, 1.12vw, 0.98rem);
+  font-weight: 430;
+  line-height: 1.68;
+  letter-spacing: -0.008em;
+  color: var(--color-body);
 }
 
-/* 2. RIGHT SIDE - MINIMAL ACTION LIST */
+/* SOCIAL CAPSULE PILLS */
+.contact-socials-group {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-socials-label {
+  font-size: 0.72rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-subtle);
+}
+
+.contact-social-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.contact-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--cnt-pill-bg);
+  border: 1px solid var(--cnt-border);
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  font-weight: 580;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-social-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.contact-social-btn:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-bg);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   RIGHT COLUMN: HERO-STYLED ACTION CARDS
+   ========================================================= */
 .contact-right {
   width: 100%;
 }
@@ -108,159 +248,244 @@
 .action-list {
   display: flex;
   flex-direction: column;
-  gap: 10.2px;
+  gap: 12px;
 }
 
-/* MINIMAL ACTION BUTTON */
-.minimal-btn {
+.contact-action-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 15.3px 17px;
-  border: 1px solid var(--color-border);
-  border-radius: 8.5px;
-  background-color: var(--color-card);
-  text-decoration: none;
+  gap: 16px;
+  padding: 16px 18px 16px 22px;
+  border-radius: 20px;
+  background: var(--cnt-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--cnt-border);
+  box-shadow: var(--cnt-shadow);
   color: var(--color-ink);
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+  text-align: left;
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
 }
 
-.minimal-btn:hover {
-  border-color: var(--color-ink);
-  background-color: var(--color-bg);
-  transform: translateX(3.4px);
+@media (hover: hover) and (pointer: fine) {
+  .contact-action-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--cnt-hover-shadow);
+    border-color: color-mix(in srgb, var(--color-ink) 20%, var(--cnt-border));
+  }
+
+  .contact-action-card:hover .action-circle-badge svg {
+    transform: translate(1.5px, -1.5px);
+  }
+
+  .contact-action-card.is-primary:hover .action-circle-badge svg {
+    transform: translateY(1.5px);
+  }
 }
 
-.btn-content {
+.btn-content,
+.contact-card-link {
   display: flex;
   flex-direction: column;
-  gap: 1.7px;
+  gap: 3px;
+  min-width: 0;
+}
+
+.contact-card-link {
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
 }
 
 .btn-label {
-  font-size: 9.35px;
-  font-weight: 700;
+  font-size: 0.7rem;
+  font-weight: 640;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--color-subtle, #6b7280);
+  color: var(--color-subtle);
 }
 
 .btn-value {
-  font-size: 11.9px;
-  font-weight: 600;
+  font-size: 0.94rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
   color: var(--color-ink);
+  overflow-wrap: anywhere;
 }
 
-.btn-arrow {
-  font-size: 15.3px;
-  font-weight: 500;
-  color: var(--color-subtle, #9ca3af);
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.minimal-btn:hover .btn-arrow {
+.action-circle-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--cnt-pill-bg);
+  border: 1px solid var(--cnt-border);
   color: var(--color-ink);
-  transform: translate(1.7px, -1.7px);
-}
-
-/* HIGH-CONTRAST INVERTED VARIATION FOR RESUME / CV BUTTON */
-.minimal-btn.dark {
-  background-color: var(--color-ink);
-  border-color: var(--color-ink);
-}
-
-.minimal-btn.dark:hover {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-}
-
-/* INVERTED TEXT TO MATCH DYNAMIC INK BACKGROUND */
-.btn-label.light {
-  color: var(--color-bg);
-  opacity: 0.75;
-}
-
-.btn-value.light {
-  color: var(--color-bg);
-}
-
-.btn-arrow.light {
-  color: var(--color-bg);
-  opacity: 0.75;
-  transition: color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
-}
-
-/* HOVER STATES FOR RESUME BUTTON */
-.minimal-btn.dark:hover .btn-label.light,
-.minimal-btn.dark:hover .btn-value.light,
-.minimal-btn.dark:hover .btn-arrow.light {
-  color: #ffffff;
-  opacity: 1;
-}
-
-.minimal-btn.dark:hover .btn-arrow.light {
-  transform: translateY(1.7px);
-}
-
-/* SOCIALS ROW */
-.social-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 11.9px 17px;
-  border: 1px solid var(--color-border);
-  border-radius: 8.5px;
-  background-color: var(--color-card);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.social-label {
-  font-size: 9.35px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-subtle, #6b7280);
-}
-
-.social-icons {
-  display: flex;
-  align-items: center;
-  gap: 13.6px;
-}
-
-.social-icon {
-  color: var(--color-body);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  text-decoration: none;
-  transition: color 0.15s ease, transform 0.15s ease;
+  flex-shrink: 0;
+  transition: background-color 0.24s ease, color 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.social-icon:hover {
+.action-circle-badge svg {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-action-card:hover .action-circle-badge {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-bg);
+}
+
+/* COPY EMAIL HELPER + ACCESSIBLE LIVE BUBBLE */
+.contact-email-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.copy-context {
+  position: relative;
+  display: inline-flex;
+}
+
+.copy-email-btn {
+  min-inline-size: 38px;
+  min-block-size: 38px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--cnt-pill-bg);
+  border: 1px solid var(--cnt-border);
+  color: var(--color-body);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.22s ease;
+}
+
+.copy-email-btn:hover {
+  background: var(--color-card);
   color: var(--color-ink);
-  transform: translateY(-1.7px);
+  transform: scale(1.05);
 }
 
-/* EQUAL & LARGER SIZE FOR ALL ICONS */
-.social-icon svg {
-  width: 21.25px;
-  height: 21.25px;
+.copy-email-btn .icon-check {
+  display: none;
+}
+
+.copy-email-btn[data-copied] {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #059669;
+}
+
+:root[data-theme='dark'] .copy-email-btn[data-copied] {
+  color: #34d399;
+}
+
+.copy-email-btn[data-copied] .icon-copy {
+  display: none;
+}
+
+.copy-email-btn[data-copied] .icon-check {
   display: block;
 }
 
-/* RESPONSIVE LAYOUT */
-@media (max-width: 868px) {
+.copy-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-bg);
+  font-size: 0.7rem;
+  font-weight: 620;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.copy-email-btn[data-copied] + .copy-tip,
+.copy-email-btn[data-failed] + .copy-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* PRIMARY HERO-OBSIDIAN RESUME DOWNLOAD CARD */
+.contact-action-card.is-primary {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-bg);
+  box-shadow: 0 14px 32px -8px rgba(13, 17, 31, 0.26);
+}
+
+.contact-action-card.is-primary .btn-label {
+  color: var(--color-bg);
+  opacity: 0.7;
+}
+
+.contact-action-card.is-primary .btn-value {
+  color: var(--color-bg);
+}
+
+.contact-action-card.is-primary .action-circle-badge {
+  background: var(--color-bg);
+  border-color: var(--color-bg);
+  color: var(--color-ink);
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 880px) {
   .contact {
-    padding: 51px 17px;
+    padding: 72px 20px 84px;
   }
 
   .contact-wrapper {
     grid-template-columns: 1fr;
-    gap: 34px;
+    gap: 38px;
+  }
+}
+
+@media (max-width: 520px) {
+  .contact {
+    padding: 60px 18px 72px;
   }
 
-  .contact-title {
-    font-size: 34px;
+  .contact-action-card {
+    padding: 15px 15px 15px 18px;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-glow-left,
+  .contact-glow-right,
+  .indicator-dot-pulse {
+    animation: none;
+  }
+
+  .contact .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .contact-action-card,
+  .contact-social-btn,
+  .copy-tip {
+    transition: opacity 0.15s ease;
   }
 }

@@ -2,26 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Patrick Carpio — Software Developer & AI/ML Engineer building intelligent software, full-stack web apps, and cross-platform mobile experiences."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@200..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap"
       rel="stylesheet"
     />
-    <title>codebypat | Portfolio</title>
+    <title>Patrick Carpio | Software Developer &amp; AI/ML Engineer</title>
 
-    <!-- Synchronous anti-flash theme script -->
+    <!-- Synchronous FOUC-prevention theme script -->
     <script>
-      (function() {
+      (function () {
         try {
-          const savedTheme = localStorage.getItem('theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-            document.documentElement.classList.add('dark');
-            document.documentElement.setAttribute('data-theme', 'dark');
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+          if (meta) {
+            meta.content = saved === 'dark' || saved === 'light' ? saved : 'light dark';
           }
+          document.documentElement.setAttribute('data-theme', resolved);
+          document.documentElement.classList.toggle('dark', resolved === 'dark');
         } catch (e) {}
       })();
     </script>
