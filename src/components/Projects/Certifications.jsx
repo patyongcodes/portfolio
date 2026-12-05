@@ -1,15 +1,35 @@
 import { useState, useEffect, useRef } from 'react';
+import certChampion from '../../assets/images/cert-aideathon-champion.jpg';
+import certInnovation from '../../assets/images/cert-aideathon-innovation.jpg';
 import cert1 from '../../assets/images/cert1.png';
 import cert3 from '../../assets/images/cert3.png';
 
 const CERTIFICATIONS_DATA = [
+  {
+    id: 'aideathon-champion',
+    date: 'Dec 2026',
+    title: 'Champion: Tech Connect SYNC AIdeathon',
+    issuer: 'BatStateU - TNEU',
+    award: 'Grand Champion',
+    skills: ['AI Hackathon', 'LearnShift Platform', 'Full-Stack & AI'],
+    image: certChampion,
+  },
+  {
+    id: 'aideathon-best-ai',
+    date: 'Dec 2026',
+    title: 'Best AI Innovation: SYNC AIdeathon',
+    issuer: 'BatStateU - TNEU',
+    award: 'Special Award',
+    skills: ['Applied AI', 'Bilingual AI Tutor', 'Adaptive EdTech'],
+    image: certInnovation,
+  },
   {
     id: 'ccna-intro-networks',
     date: 'Dec 2025',
     title: 'CCNA: Introduction to Networks',
     issuer: 'Cisco Networking Academy',
     institution: 'Batangas State University',
-    skills: ['Network Architecture', 'TCP/IP & Routing', 'IPv4 / IPv6 Subnetting', 'Cisco IOS'],
+    skills: ['Network Architecture', 'TCP/IP & Routing', 'IPv4 / IPv6'],
     image: cert3,
   },
   {
@@ -18,7 +38,7 @@ const CERTIFICATIONS_DATA = [
     title: 'HTML Fundamentals',
     issuer: 'CodeCred',
     score: '92% Score',
-    skills: ['HTML5', 'Semantic Markup', 'Accessible Forms', 'Web Standards'],
+    skills: ['HTML5', 'Semantic Markup', 'Accessible Forms'],
     verifyUrl: 'https://codecred.dev/verify/4b3c1476-13a1-461d-97de-88d801782a8d',
     image: cert1,
   },
@@ -91,7 +111,7 @@ export default function Certifications() {
       <div className="certifications-header reveal-on-scroll">
         <h2 className="certifications-main-title">Certifications</h2>
         <p className="certifications-subtitle">
-          Verified technical credentials in networking infrastructure and modern web engineering standards.
+          Hackathon recognitions and verified technical credentials in AI innovation, networking, and modern web engineering.
         </p>
       </div>
 
@@ -127,6 +147,7 @@ export default function Certifications() {
               <div className="cert-meta-row">
                 <span className="cert-issuer-pill">{cert.issuer}</span>
                 <span className="cert-date-chip">{cert.date}</span>
+                {cert.award && <span className="cert-award-chip">{cert.award}</span>}
               </div>
 
               <div className="cert-title-row">
@@ -166,6 +187,9 @@ export default function Certifications() {
                 <div className="cert-meta-row">
                   <span className="cert-issuer-pill">{selectedCert.issuer}</span>
                   <span className="cert-date-chip">{selectedCert.date}</span>
+                  {selectedCert.award && (
+                    <span className="cert-award-chip">{selectedCert.award}</span>
+                  )}
                   {selectedCert.score && (
                     <span className="cert-score-chip">{selectedCert.score}</span>
                   )}

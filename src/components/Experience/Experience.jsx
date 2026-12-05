@@ -178,7 +178,13 @@ export default function Experience() {
                           onClick={() => setLightboxPhoto({ src: slot.src, label: slot.label, title: item.title })}
                           aria-label={`View ${slot.label} for ${item.title}`}
                         >
-                          <img src={slot.src} alt={slot.label} loading="lazy" decoding="async" />
+                          <img
+                            src={slot.src}
+                            alt={slot.label}
+                            loading="lazy"
+                            decoding="async"
+                            style={slot.objectPosition ? { objectPosition: slot.objectPosition } : undefined}
+                          />
                           <span className="experience-photo-caption">{slot.label}</span>
                         </button>
                       ) : (
