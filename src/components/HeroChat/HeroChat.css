@@ -16,6 +16,15 @@
   right: 22px;
   z-index: 9999;
   font-family: var(--font-sans);
+  transition:
+    opacity 0.45s ease 0.85s,
+    transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.85s;
+}
+
+html[data-intro='playing'] .hero-chat-wrapper {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.84);
+  pointer-events: none;
 }
 
 :root[data-theme='dark'] .hero-chat-wrapper {
@@ -502,6 +511,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-chat-wrapper,
   .hero-chat-container,
   .hero-chat-fab,
   .hero-chat-fab-circle,

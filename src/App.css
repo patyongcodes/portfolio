@@ -1,4 +1,59 @@
 /* =========================================================
+   UNIFIED SECTION FADE-IN + SPRING POP-IN ENGINE
+   ========================================================= */
+:root {
+  --section-pop-spring: linear(
+    0, 0.015 1.1%, 0.06 2.3%, 0.448 10%, 0.768 16.8%, 0.966 23.4%,
+    1.042 29.5%, 1.054 34.6%, 1.038 41.2%, 1.008 53%, 0.998 65%, 1
+  );
+}
+
+.reveal-on-scroll:not(.is-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  animation:
+    sectionPopFade 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--pop-delay, 0ms) backwards,
+    sectionPopSpring 0.88s cubic-bezier(0.34, 1.56, 0.64, 1) var(--pop-delay, 0ms) backwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1), var(--section-pop-spring);
+}
+
+.reveal-on-scroll.is-visible.is-instant {
+  animation: none !important;
+}
+
+@keyframes sectionPopFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sectionPopSpring {
+  from {
+    transform: translate3d(0, 26px, 0) scale(0.94);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll:not(.is-visible),
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* =========================================================
    THEME TRANSITION ORCHESTRATION
    ========================================================= */
 
@@ -16,7 +71,8 @@ html.theme-switching .project-card,
 html.theme-switching .experience-entry,
 html.theme-switching .certification-row,
 html.theme-switching .interest-card,
-html.theme-switching .footer-col {
+html.theme-switching .footer-col,
+html.theme-switching .hero-chat-wrapper {
   transition-delay: 0s !important;
 }
 

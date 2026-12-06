@@ -73,19 +73,6 @@
   100% { transform: translate3d(-36px, -20px, 0) scale(0.96); }
 }
 
-/* SCROLL REVEAL */
-.contact .reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.88s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.88s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.contact .reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 .contact-wrapper {
   width: min(100%, 1080px);
   margin: 0 auto;
@@ -475,12 +462,6 @@
   .contact-glow-right,
   .indicator-dot-pulse {
     animation: none;
-  }
-
-  .contact .reveal-on-scroll {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 
   .contact-action-card,

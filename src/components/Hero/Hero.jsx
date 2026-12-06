@@ -1,7 +1,7 @@
 import profilePhoto from '../../assets/images/patyong.png';
 import learnshiftIcon from '../../assets/images/learnshift-icon.webp';
-import sentryIcon from '../../assets/images/sentry-icon.png';
-import notiqImage from '../../assets/images/notiq.png';
+import sentryIcon from '../../assets/images/sentry-logo.svg';
+import notiqImage from '../../assets/images/notiq-logo.svg';
 import pythonImage from '../../assets/images/python.png';
 import reactImage from '../../assets/images/react.png';
 import flutterImage from '../../assets/images/flutter.png';
@@ -58,7 +58,7 @@ function StarIcon() {
   );
 }
 
-export default function Hero() {
+export default function Hero({ isReady = true }) {
   const handleScrollTo = (e, selector) => {
     e.preventDefault();
     smoothScrollToSection(selector);
@@ -66,7 +66,11 @@ export default function Hero() {
 
   return (
     <>
-      <section className="hero" id="home" aria-label="Introduction">
+      <section
+        className={`hero ${isReady ? 'is-ready' : 'is-waiting'}`}
+        id="home"
+        aria-label="Introduction"
+      >
         {/* AMBIENT GLOWING GRADIENT BACKDROP */}
         <div className="hero-ambient" aria-hidden="true">
           <div className="hero-glow hero-glow-left" />
@@ -93,7 +97,7 @@ export default function Hero() {
             </p>
 
             {/* PRIMARY PILL CTA + OVERLAPPING AVATARS & CREDIBILITY */}
-            <div className="hero-cta-row hero-anim hero-anim-4">
+            <div className="hero-cta-row">
               <a
                 href="#projects"
                 className="hero-primary-pill"
@@ -118,8 +122,13 @@ export default function Hero() {
 
               <div className="hero-proof-cluster">
                 <div className="hero-avatar-stack" aria-label="Patrick Carpio and flagship AI systems">
-                  {PROOF_AVATARS.map((item) => (
-                    <span className="hero-stack-avatar" key={item.label} title={item.label}>
+                  {PROOF_AVATARS.map((item, idx) => (
+                    <span
+                      className="hero-stack-avatar"
+                      key={item.label}
+                      title={item.label}
+                      style={{ '--pop-i': idx }}
+                    >
                       <img src={item.src} alt={item.label} />
                     </span>
                   ))}
@@ -142,8 +151,8 @@ export default function Hero() {
           </div>
 
           {/* BOTTOM ECOSYSTEM / TECH STRIP */}
-          <div className="hero-ecosystem hero-anim hero-anim-5">
-            <div className="hero-divider-row">
+          <div className="hero-ecosystem">
+            <div className="hero-divider-row hero-anim hero-anim-5">
               <span className="hero-divider-line hero-divider-left" aria-hidden="true" />
               <p className="hero-divider-text">
                 Engineered end-to-end with modern software &amp; AI/ML technologies
@@ -152,8 +161,12 @@ export default function Hero() {
             </div>
 
             <ul className="hero-logo-strip" aria-label="Core engineering stack">
-              {CORE_ECOSYSTEM.map(({ name, subtitle, image, CustomIcon }) => (
-                <li className="hero-logo-item" key={name}>
+              {CORE_ECOSYSTEM.map(({ name, subtitle, image, CustomIcon }, idx) => (
+                <li
+                  className="hero-logo-item"
+                  key={name}
+                  style={{ '--pop-i': idx }}
+                >
                   <span className="hero-logo-icon-wrap">
                     {CustomIcon ? (
                       <CustomIcon />

@@ -36,9 +36,13 @@ export default function TechMarquee() {
         </p>
       </div>
 
-      <div className="tech-marquee-rows reveal-on-scroll">
+      <div className="tech-marquee-rows">
         {techRows.map((row, i) => (
-          <div key={i} className={`tech-marquee-track ${DIRECTIONS[i % DIRECTIONS.length]}`}>
+          <div
+            key={i}
+            className={`tech-marquee-track ${DIRECTIONS[i % DIRECTIONS.length]} reveal-on-scroll`}
+            style={{ '--pop-delay': `${i * 80}ms` }}
+          >
             <div className="tech-marquee-track-inner">
               <div className="tech-marquee-group">
                 {row.map((tech, j) => (

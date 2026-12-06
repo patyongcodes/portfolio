@@ -163,7 +163,7 @@ export default function Services() {
             <article
               key={service.title}
               className={`service-bento-card reveal-on-scroll ${service.featured ? 'is-featured' : ''}`}
-              style={{ transitionDelay: `${index * 70}ms` }}
+              style={{ '--pop-delay': `${index * 75}ms` }}
             >
               {service.featured && <div className="service-card-aura" aria-hidden="true" />}
 

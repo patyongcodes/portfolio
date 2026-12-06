@@ -64,28 +64,11 @@
 }
 
 /* ===========================
-   SMOOTH SCROLL INTRO ANIMATIONS
+   STAGGERED POP-IN DELAYS
    =========================== */
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.project-card:nth-child(1) { transition-delay: 0.06s; }
-.project-card:nth-child(2) { transition-delay: 0.16s; }
-.project-card:nth-child(3) { transition-delay: 0.26s; }
-
-.certification-row:nth-child(1) { transition-delay: 0.15s; }
-.certification-row:nth-child(2) { transition-delay: 0.3s; }
-.certification-row:nth-child(3) { transition-delay: 0.45s; }
+.project-card:nth-child(1) { --pop-delay: 40ms; }
+.project-card:nth-child(2) { --pop-delay: 130ms; }
+.project-card:nth-child(3) { --pop-delay: 220ms; }
 
 /* ===========================
    SHOWCASE SHELL & HEADER
@@ -1069,10 +1052,10 @@
   margin: 0 auto;
 }
 
-.cert-card:nth-child(1) { transition-delay: 0.06s; }
-.cert-card:nth-child(2) { transition-delay: 0.14s; }
-.cert-card:nth-child(3) { transition-delay: 0.22s; }
-.cert-card:nth-child(4) { transition-delay: 0.3s; }
+.cert-card:nth-child(1) { --pop-delay: 40ms; }
+.cert-card:nth-child(2) { --pop-delay: 120ms; }
+.cert-card:nth-child(3) { --pop-delay: 200ms; }
+.cert-card:nth-child(4) { --pop-delay: 280ms; }
 
 .cert-card {
   display: flex;

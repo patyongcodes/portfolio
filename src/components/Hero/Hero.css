@@ -3,6 +3,10 @@
    ========================================================= */
 .hero {
   --hero-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --hero-pop-spring: linear(
+    0, 0.014 1%, 0.056 2.1%, 0.435 9.6%, 0.752 16%, 0.958 22.2%,
+    1.056 27.8%, 1.082 32.4%, 1.068 38%, 1.018 49%, 0.996 60%, 1
+  );
   --hero-pill-surface: rgba(255, 255, 255, 0.72);
   --hero-pill-border: rgba(15, 23, 42, 0.08);
   --hero-glow-cool: rgba(156, 212, 255, 0.62);
@@ -142,23 +146,94 @@
   gap: clamp(52px, 8vh, 88px);
 }
 
-.hero-anim {
-  animation: heroRevealUp 0.9s var(--hero-ease-out) both;
+/* Hold Hero elements poised while the Welcome Screen is playing */
+.hero.is-waiting .hero-anim,
+.hero.is-waiting .hero-primary-pill,
+.hero.is-waiting .hero-stack-avatar,
+.hero.is-waiting .hero-proof-meta,
+.hero.is-waiting .hero-logo-item {
+  opacity: 0;
+  animation: none;
 }
 
-.hero-anim-1 { animation-delay: 0.08s; }
-.hero-anim-2 { animation-delay: 0.18s; }
-.hero-anim-3 { animation-delay: 0.30s; }
-.hero-anim-4 { animation-delay: 0.42s; }
-.hero-anim-5 { animation-delay: 0.54s; }
+/* Post-welcome spring pop-in choreography (uses backwards fill so :hover stays active) */
+.hero.is-ready .hero-anim {
+  animation:
+    heroPopFade 0.48s ease-out backwards,
+    heroPopTransform 0.88s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-timing-function: ease-out, var(--hero-pop-spring);
+}
 
-@keyframes heroRevealUp {
+.hero.is-ready .hero-anim-1 { animation-delay: 0.08s, 0.08s; }
+.hero.is-ready .hero-anim-2 { animation-delay: 0.20s, 0.20s; }
+.hero.is-ready .hero-anim-3 { animation-delay: 0.33s, 0.33s; }
+.hero.is-ready .hero-anim-5 { animation-delay: 0.66s, 0.66s; }
+
+.hero.is-ready .hero-primary-pill {
+  animation:
+    heroPopFade 0.42s ease-out 0.45s backwards,
+    heroPillPop 0.86s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s backwards;
+  animation-timing-function: ease-out, var(--hero-pop-spring);
+}
+
+.hero.is-ready .hero-stack-avatar {
+  animation:
+    heroPopFade 0.36s ease-out calc(0.54s + var(--pop-i, 0) * 0.07s) backwards,
+    heroAvatarPop 0.82s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.54s + var(--pop-i, 0) * 0.07s) backwards;
+  animation-timing-function: ease-out, var(--hero-pop-spring);
+}
+
+.hero.is-ready .hero-proof-meta {
+  animation:
+    heroPopFade 0.44s ease-out 0.74s backwards,
+    heroPopTransform 0.82s cubic-bezier(0.34, 1.56, 0.64, 1) 0.74s backwards;
+  animation-timing-function: ease-out, var(--hero-pop-spring);
+}
+
+.hero.is-ready .hero-logo-item {
+  animation:
+    heroPopFade 0.42s ease-out calc(0.72s + var(--pop-i, 0) * 0.065s) backwards,
+    heroTechPop 0.84s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.72s + var(--pop-i, 0) * 0.065s) backwards;
+  animation-timing-function: ease-out, var(--hero-pop-spring);
+}
+
+@keyframes heroPopFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes heroPopTransform {
   from {
-    opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.985);
+    transform: translate3d(0, 28px, 0) scale(0.93);
   }
   to {
-    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroPillPop {
+  from {
+    transform: translate3d(0, 20px, 0) scale(0.82);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroAvatarPop {
+  from {
+    transform: translate3d(0, 14px, 0) scale(0.45);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroTechPop {
+  from {
+    transform: translate3d(0, 18px, 0) scale(0.84);
+  }
+  to {
     transform: translate3d(0, 0, 0) scale(1);
   }
 }
@@ -511,8 +586,20 @@
   .hero-glow-left,
   .hero-glow-right,
   .hero-glow-center,
-  .hero-anim {
+  .hero.is-ready .hero-anim,
+  .hero.is-ready .hero-primary-pill,
+  .hero.is-ready .hero-stack-avatar,
+  .hero.is-ready .hero-proof-meta,
+  .hero.is-ready .hero-logo-item {
     animation: none;
+  }
+
+  .hero.is-waiting .hero-anim,
+  .hero.is-waiting .hero-primary-pill,
+  .hero.is-waiting .hero-stack-avatar,
+  .hero.is-waiting .hero-proof-meta,
+  .hero.is-waiting .hero-logo-item {
+    opacity: 1;
   }
 
   .hero-primary-pill,

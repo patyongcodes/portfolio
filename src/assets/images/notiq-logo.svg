@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="notiq-bg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(64 56) scale(76)">
+      <stop offset="0%" stop-color="#5E5AF6" />
+      <stop offset="100%" stop-color="#4B46E3" />
+    </radialGradient>
+    <linearGradient id="notiq-pillar-l" x1="36" y1="34" x2="36" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EAE9FF" />
+      <stop offset="45%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+    <linearGradient id="notiq-pillar-r" x1="92" y1="28" x2="92" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E7E6FF" />
+    </linearGradient>
+    <filter id="notiq-fold-shadow" x="18" y="18" width="92" height="94" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="4.5" flood-color="#251F8A" flood-opacity="0.34" />
+    </filter>
+  </defs>
+
+  <!-- Electric indigo backdrop -->
+  <rect width="128" height="128" rx="28" fill="url(#notiq-bg)" />
+
+  <!-- Left & right vertical rounded pillars -->
+  <rect x="26" y="28" width="22" height="72" rx="11" fill="url(#notiq-pillar-l)" />
+  <rect x="80" y="28" width="22" height="72" rx="11" fill="url(#notiq-pillar-r)" />
+
+  <!-- Elevated diagonal folded ribbon -->
+  <g filter="url(#notiq-fold-shadow)">
+    <path
+      d="M37 39L91 89"
+      stroke="#FFFFFF"
+      stroke-width="22"
+      stroke-linecap="round"
+    />
+  </g>
+</svg>

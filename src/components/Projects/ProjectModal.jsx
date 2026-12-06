@@ -10,24 +10,13 @@ const NOTIQ_DOWNLOAD_URL = 'https://drive.google.com/drive/folders/19M6gVp8ujTpY
 const NOTIQ_PROMO_URL = 'https://www.instagram.com/reel/Dbsm-rfTh06/?stkn=NGYzajRnMzBxODMw';
 
 function ModalBrandIcon({ project }) {
-  if (project.id === 'wisespend') {
-    return (
-      <div className="pmod-logo-badge pmod-badge-sagip" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 2v4M7 7h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3Z" />
-          <circle cx="9.5" cy="12.5" r="1.1" fill="currentColor" />
-          <circle cx="14.5" cy="12.5" r="1.1" fill="currentColor" />
-        </svg>
-      </div>
-    );
-  }
-
   return (
     <div className="pmod-logo-wrapper">
       <img
         src={project.icon || project.logo}
         alt={`${project.title} icon`}
         className={`pmod-logo-img ${project.id.startsWith('learnshift') ? 'is-pixel' : ''}`}
+        decoding="async"
       />
     </div>
   );

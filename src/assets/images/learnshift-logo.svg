@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Warm cream backdrop -->
+  <rect width="128" height="128" rx="28" fill="#FDF6E9" />
+
+  <!-- Shirt & shoulders -->
+  <path d="M30 124V111C30 105.5 34.5 101 40 101H88C93.5 101 98 105.5 98 111V124H30Z" fill="#FFFFFF" stroke="#2D1B10" stroke-width="4" stroke-linejoin="round" />
+  <!-- Collar & tie -->
+  <path d="M56 101L64 109L72 101" fill="#E6EEF8" />
+  <path d="M59 102H69L67.5 124H60.5L59 102Z" fill="#1D3E8A" />
+  <!-- Red suspenders + gold buttons -->
+  <rect x="42" y="102" width="9" height="22" rx="2" fill="#D93829" />
+  <rect x="77" y="102" width="9" height="22" rx="2" fill="#D93829" />
+  <circle cx="46.5" cy="118.5" r="2.6" fill="#F6BE2C" />
+  <circle cx="81.5" cy="118.5" r="2.6" fill="#F6BE2C" />
+
+  <!-- Neck -->
+  <rect x="54" y="92" width="20" height="12" rx="4" fill="#E6AE82" />
+
+  <!-- Ears -->
+  <circle cx="24" cy="70" r="9.5" fill="#F6C89F" stroke="#2D1B10" stroke-width="4" />
+  <circle cx="104" cy="70" r="9.5" fill="#F6C89F" stroke="#2D1B10" stroke-width="4" />
+
+  <!-- Face -->
+  <rect x="27" y="34" width="74" height="64" rx="28" fill="#F6C89F" stroke="#2D1B10" stroke-width="4" />
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="38" cy="81" rx="6" ry="3.5" fill="#F29489" fill-opacity="0.78" />
+  <ellipse cx="90" cy="81" rx="6" ry="3.5" fill="#F29489" fill-opacity="0.78" />
+
+  <!-- Tousled chestnut hair + cowlick -->
+  <path
+    d="M24 58C22 33 39 16 64 16C76 16 86 20 93 26C97 22 103 22 105 26C106 30 102 34 99 35C103 41 105 49 104 58C99 50 93 45 84 44C78 39 70 37 61 39C50 41 42 46 36 53C32 54 28 56 24 58Z"
+    fill="#7D3F18"
+    stroke="#2D1B10"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <!-- Warm hair highlights -->
+  <path d="M44 29C51 25 60 24 68 26" stroke="#A65A2A" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M74 31C80 31 85 33 89 36" stroke="#A65A2A" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Eyebrows -->
+  <path d="M41 51C45 48.5 51 48.5 55 51" stroke="#4B250E" stroke-width="3.6" stroke-linecap="round" />
+  <path d="M73 51C77 48.5 83 48.5 87 51" stroke="#4B250E" stroke-width="3.6" stroke-linecap="round" />
+
+  <!-- Eyes + catchlights -->
+  <rect x="44" y="61" width="9" height="13" rx="4.5" fill="#2B1810" />
+  <rect x="75" y="61" width="9" height="13" rx="4.5" fill="#2B1810" />
+  <circle cx="46.8" cy="64.5" r="2.3" fill="#FFFFFF" />
+  <circle cx="77.8" cy="64.5" r="2.3" fill="#FFFFFF" />
+
+  <!-- Signature royal-blue round glasses -->
+  <path d="M23 66H32M96 66H105M59 66H69" stroke="#1E5AE0" stroke-width="5" stroke-linecap="round" />
+  <circle cx="46.5" cy="67" r="14.5" stroke="#1E5AE0" stroke-width="5" fill="#60A5FA" fill-opacity="0.1" />
+  <circle cx="81.5" cy="67" r="14.5" stroke="#1E5AE0" stroke-width="5" fill="#60A5FA" fill-opacity="0.1" />
+  <path d="M37 59.5C39 57.5 41.5 56.5 44 56.5" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M72 59.5C74 57.5 76.5 56.5 79 56.5" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Cute nose & warm smile -->
+  <circle cx="64" cy="77" r="2" fill="#DC9C70" />
+  <path d="M56 86C59 90 69 90 72 86" stroke="#6E3419" stroke-width="3.8" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,331 @@
+/* =========================================================
+   MINIMALIST ARCHITECTURAL WELCOME SCREEN (~3.0s)
+   ========================================================= */
+.welcome-screen {
+  --wlc-glow-cool: rgba(156, 212, 255, 0.62);
+  --wlc-glow-cool-inner: rgba(196, 188, 255, 0.34);
+  --wlc-glow-warm: rgba(254, 215, 168, 0.62);
+  --wlc-glow-warm-inner: rgba(253, 232, 158, 0.38);
+  --wlc-glow-center: rgba(224, 242, 254, 0.36);
+  --wlc-grid-line: rgba(13, 17, 31, 0.045);
+  --wlc-pop-spring: linear(
+    0, 0.014 1%, 0.056 2.1%, 0.435 9.6%, 0.752 16%, 0.958 22.2%,
+    1.052 28%, 1.074 32.8%, 1.058 38.6%, 1.015 49.5%, 0.997 61%, 1
+  );
+
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  isolation: isolate;
+  opacity: 1;
+  transition: opacity 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='dark'] .welcome-screen {
+  --wlc-glow-cool: rgba(56, 189, 248, 0.19);
+  --wlc-glow-cool-inner: rgba(99, 102, 241, 0.22);
+  --wlc-glow-warm: rgba(251, 146, 60, 0.14);
+  --wlc-glow-warm-inner: rgba(244, 114, 182, 0.14);
+  --wlc-glow-center: rgba(99, 102, 241, 0.12);
+  --wlc-grid-line: rgba(255, 255, 255, 0.045);
+}
+
+.welcome-screen.is-exiting-veil {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =========================================================
+   HERO-MATCHED AMBIENT GLOW + SUBTLE RADIAL GRID TEXTURE
+   ========================================================= */
+.welcome-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  animation: welcomeAmbientIn 0.85s ease-out both;
+}
+
+@keyframes welcomeAmbientIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.welcome-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(78px);
+  will-change: transform;
+}
+
+.welcome-glow-left {
+  top: 6%;
+  left: -12%;
+  width: clamp(420px, 56vw, 820px);
+  height: clamp(420px, 54vw, 760px);
+  background: radial-gradient(
+    circle at 45% 48%,
+    var(--wlc-glow-cool) 0%,
+    var(--wlc-glow-cool-inner) 42%,
+    transparent 74%
+  );
+  animation: welcomeDriftLeft 3.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.welcome-glow-right {
+  top: 4%;
+  right: -12%;
+  width: clamp(420px, 56vw, 820px);
+  height: clamp(420px, 54vw, 760px);
+  background: radial-gradient(
+    circle at 55% 48%,
+    var(--wlc-glow-warm) 0%,
+    var(--wlc-glow-warm-inner) 44%,
+    transparent 74%
+  );
+  animation: welcomeDriftRight 3.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.welcome-glow-center {
+  top: 34%;
+  left: 50%;
+  width: clamp(320px, 44vw, 640px);
+  height: clamp(260px, 34vw, 460px);
+  transform: translate3d(-50%, 0, 0);
+  background: radial-gradient(ellipse at center, var(--wlc-glow-center) 0%, transparent 72%);
+}
+
+/* Delicate architectural grid that fades out before the Hero reveals */
+.welcome-subtle-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--wlc-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--wlc-grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, black 15%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, black 15%, transparent 80%);
+  transition: opacity 0.5s ease;
+}
+
+.welcome-screen.is-popping-out .welcome-subtle-grid,
+.welcome-screen.is-exiting-veil .welcome-subtle-grid {
+  opacity: 0;
+}
+
+@keyframes welcomeDriftLeft {
+  from { transform: translate3d(-22px, -14px, 0) scale(0.92); }
+  to { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes welcomeDriftRight {
+  from { transform: translate3d(22px, 14px, 0) scale(0.92); }
+  to { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* =========================================================
+   INSET EDITORIAL FRAME LAYOUT
+   ========================================================= */
+.welcome-frame {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: clamp(22px, 3.4vh, 34px) clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.welcome-edge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.welcome-edge-top {
+  animation:
+    welcomePopInFade 0.55s ease-out 0.06s backwards,
+    welcomeTopSlide 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.06s backwards;
+}
+
+.welcome-edge-bottom {
+  animation:
+    welcomePopInFade 0.55s ease-out 0.14s backwards,
+    welcomeBottomSlide 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.14s backwards;
+}
+
+.welcome-screen.is-popping-out .welcome-edge-top,
+.welcome-screen.is-exiting-veil .welcome-edge-top {
+  animation: welcomeEdgeOutTop 0.46s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.welcome-screen.is-popping-out .welcome-edge-bottom,
+.welcome-screen.is-exiting-veil .welcome-edge-bottom {
+  animation: welcomeEdgeOutBottom 0.46s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.welcome-brand {
+  font-size: 0.95rem;
+  font-weight: 740;
+  letter-spacing: -0.035em;
+  color: var(--color-ink);
+}
+
+.welcome-meta {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--color-subtle);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   EXACT VIEWPORT-CENTERED FOCAL STAGE
+   ========================================================= */
+.welcome-center {
+  position: absolute;
+  inset: 0;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.welcome-big-text {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--font-sans);
+  font-size: clamp(3.15rem, 8.5vw, 6.85rem);
+  font-weight: 670;
+  line-height: 1.03;
+  letter-spacing: -0.048em;
+  color: var(--color-ink);
+  text-align: center;
+  user-select: none;
+}
+
+.welcome-line {
+  display: block;
+}
+
+.welcome-line-1 {
+  animation:
+    welcomePopInFade 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards,
+    welcomePopInSpring 0.88s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s backwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1), var(--wlc-pop-spring);
+}
+
+.welcome-line-2 {
+  animation:
+    welcomePopInFade 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards,
+    welcomePopInSpring 0.88s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s backwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1), var(--wlc-pop-spring);
+}
+
+/* POP-OUT SEQUENCE */
+.welcome-screen.is-popping-out .welcome-line-1,
+.welcome-screen.is-exiting-veil .welcome-line-1 {
+  animation: welcomePopOut 0.52s cubic-bezier(0.4, 0, 0.2, 1) 0s forwards;
+}
+
+.welcome-screen.is-popping-out .welcome-line-2,
+.welcome-screen.is-exiting-veil .welcome-line-2 {
+  animation: welcomePopOut 0.52s cubic-bezier(0.4, 0, 0.2, 1) 0.06s forwards;
+}
+
+@keyframes welcomePopInFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes welcomePopInSpring {
+  from {
+    transform: translate3d(0, 24px, 0) scale(0.86);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes welcomeTopSlide {
+  from { transform: translate3d(0, -12px, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes welcomeBottomSlide {
+  from { transform: translate3d(0, 12px, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes welcomeEdgeOutTop {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to { opacity: 0; transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes welcomeEdgeOutBottom {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to { opacity: 0; transform: translate3d(0, 10px, 0); }
+}
+
+@keyframes welcomePopOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  28% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.86);
+  }
+}
+
+/* =========================================================
+   MOBILE & REDUCED MOTION
+   ========================================================= */
+@media (max-width: 600px) {
+  .welcome-subtle-grid {
+    background-size: 48px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-screen {
+    transition: opacity 0.32s ease;
+  }
+
+  .welcome-glow-left,
+  .welcome-glow-right,
+  .welcome-edge-top,
+  .welcome-edge-bottom,
+  .welcome-line-1,
+  .welcome-line-2 {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .welcome-screen.is-popping-out .welcome-frame,
+  .welcome-screen.is-popping-out .welcome-center,
+  .welcome-screen.is-exiting-veil .welcome-frame,
+  .welcome-screen.is-exiting-veil .welcome-center {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+}

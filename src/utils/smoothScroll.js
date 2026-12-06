@@ -65,17 +65,17 @@ export function smoothScrollToSection(selector) {
     return;
   }
 
-  // Reveal sections along the travel path ahead of time so gliding across 2-4+ sections
-  // never causes intermediate cards to pop or shift mid-flight.
+  // Pre-settle intermediate sections along the travel path so gliding across 2-4+ sections
+  // stays calm, while leaving the destination section ready to fade & pop in on arrival.
   if (absDistance > window.innerHeight * 0.85) {
     const minY = Math.min(startY, targetY) - 240;
     const maxY = Math.max(startY, targetY) + window.innerHeight;
     document.querySelectorAll('.reveal-on-scroll:not(.is-visible)').forEach((el) => {
+      if (targetElement.contains(el)) return;
       const rect = el.getBoundingClientRect();
       const absTop = rect.top + startY;
       if (absTop >= minY && absTop <= maxY) {
-        el.style.transitionDelay = '0ms';
-        el.classList.add('is-visible');
+        el.classList.add('is-visible', 'is-instant');
       }
     });
   }

@@ -69,20 +69,6 @@
   100% { transform: translate3d(-34px, -22px, 0) scale(0.96); }
 }
 
-/* SCROLL REVEAL */
-.experience .reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.experience .reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 .experience-shell {
   width: min(100%, 1060px);
   margin: 0 auto;
@@ -563,12 +549,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .experience .reveal-on-scroll {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
   .experience-photo-frame,
   .experience-node,
   .experience-glow-left,

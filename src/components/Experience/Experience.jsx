@@ -116,7 +116,7 @@ export default function Experience() {
             <article
               key={item.id}
               className="experience-entry reveal-on-scroll"
-              style={{ transitionDelay: `${idx * 60}ms` }}
+              style={{ '--pop-delay': `${idx * 80}ms` }}
             >
               {/* LEFT RAIL: PERIOD & CATEGORY */}
               <div className="experience-rail">
@@ -169,12 +169,13 @@ export default function Experience() {
                 {/* DEDICATED EVENT / PROOF PHOTO SLOTS */}
                 {Array.isArray(item.photoSlots) && item.photoSlots.length > 0 && (
                   <div className="experience-photos-grid">
-                    {item.photoSlots.map((slot) =>
+                    {item.photoSlots.map((slot, slotIdx) =>
                       slot.src ? (
                         <button
                           key={slot.id}
                           type="button"
-                          className="experience-photo-frame has-image"
+                          className="experience-photo-frame has-image reveal-on-scroll"
+                          style={{ '--pop-delay': `${slotIdx * 90 + 80}ms` }}
                           onClick={() => setLightboxPhoto({ src: slot.src, label: slot.label, title: item.title })}
                           aria-label={`View ${slot.label} for ${item.title}`}
                         >

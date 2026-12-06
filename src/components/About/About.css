@@ -52,20 +52,6 @@
   background: radial-gradient(circle, var(--about-glow-warm) 0%, transparent 72%);
 }
 
-/* SCROLL REVEAL */
-.about .reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.about .reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 .about-container {
   width: min(100%, 980px);
   margin: 0 auto;
@@ -393,12 +379,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about .reveal-on-scroll {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
   .interest-line-item {
     transition: none;
   }

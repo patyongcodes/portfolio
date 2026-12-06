@@ -196,7 +196,7 @@ export default function Contact() {
         <div className="contact-right">
           <div className="action-list">
             {/* EMAIL CARD WITH COPY HELPER */}
-            <div className="contact-action-card reveal-on-scroll" style={{ transitionDelay: '0.06s' }}>
+            <div className="contact-action-card reveal-on-scroll" style={{ '--pop-delay': '60ms' }}>
               <a href={`mailto:${EMAIL_ADDRESS}`} className="contact-card-link">
                 <span className="btn-label">Direct Email</span>
                 <span className="btn-value" id="contact-email-value">
@@ -240,7 +240,7 @@ export default function Contact() {
             <a
               href="tel:+639484350233"
               className="contact-action-card reveal-on-scroll"
-              style={{ transitionDelay: '0.12s' }}
+              style={{ '--pop-delay': '130ms' }}
             >
               <div className="btn-content">
                 <span className="btn-label">Phone / WhatsApp</span>
@@ -259,7 +259,7 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               className="contact-action-card reveal-on-scroll"
-              style={{ transitionDelay: '0.18s' }}
+              style={{ '--pop-delay': '200ms' }}
             >
               <div className="btn-content">
                 <span className="btn-label">Curriculum Vitae</span>
@@ -277,7 +277,7 @@ export default function Contact() {
               href={resumePdf}
               download="Patrick_Carpio_Resume.pdf"
               className="contact-action-card is-primary reveal-on-scroll"
-              style={{ transitionDelay: '0.24s' }}
+              style={{ '--pop-delay': '270ms' }}
             >
               <div className="btn-content">
                 <span className="btn-label">PDF Copy</span>

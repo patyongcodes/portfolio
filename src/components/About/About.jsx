@@ -82,8 +82,8 @@ export default function About() {
         </header>
 
         {/* 1. OPEN EDITORIAL BIO & PORTRAIT */}
-        <div className="about-intro-split reveal-on-scroll">
-          <div className="about-portrait-col">
+        <div className="about-intro-split">
+          <div className="about-portrait-col reveal-on-scroll" style={{ '--pop-delay': '40ms' }}>
             <div className="about-profile-frame">
               <img
                 src={pogiImg}
@@ -98,7 +98,7 @@ export default function About() {
             </div>
           </div>
 
-          <div className="about-narrative-col">
+          <div className="about-narrative-col reveal-on-scroll" style={{ '--pop-delay': '120ms' }}>
             <p className="about-lead">
               I&apos;m a Software Developer and AI/ML Engineer focused on bridging intelligent
               backend systems with clean, human-centered interfaces.
@@ -115,8 +115,8 @@ export default function About() {
         <hr className="about-rule" />
 
         {/* 2. EDITORIAL SPLIT: EDUCATION */}
-        <div className="about-editorial-row reveal-on-scroll">
-          <div className="about-row-index">
+        <div className="about-editorial-row">
+          <div className="about-row-index reveal-on-scroll">
             <h3 className="about-subheading">Education</h3>
             <p className="about-row-note">
               Academic foundation in computer engineering and applied AI.
@@ -124,8 +124,12 @@ export default function About() {
           </div>
 
           <div className="about-row-content">
-            {EDUCATION_LIST.map((edu) => (
-              <div key={edu.degree} className="education-entry">
+            {EDUCATION_LIST.map((edu, idx) => (
+              <div
+                key={edu.degree}
+                className="education-entry reveal-on-scroll"
+                style={{ '--pop-delay': `${idx * 85 + 60}ms` }}
+              >
                 <div className="education-top-line">
                   <h4 className="education-degree">{edu.degree}</h4>
                   <span className="about-pill">{edu.badge}</span>
@@ -140,8 +144,8 @@ export default function About() {
         <hr className="about-rule" />
 
         {/* 3. EDITORIAL SPLIT: OUTSIDE THE IDE (PURE HAIRLINE LIST, NO BENTO) */}
-        <div className="about-editorial-row reveal-on-scroll">
-          <div className="about-row-index">
+        <div className="about-editorial-row">
+          <div className="about-row-index reveal-on-scroll">
             <h3 className="about-subheading">Outside the IDE</h3>
             <p className="about-row-note">
               What keeps me inspired, active, and grounded away from code.
@@ -150,8 +154,12 @@ export default function About() {
 
           <div className="about-row-content">
             <ul className="interests-editorial-list">
-              {PERSONAL_INTERESTS.map((interest) => (
-                <li key={interest.title} className="interest-line-item">
+              {PERSONAL_INTERESTS.map((interest, idx) => (
+                <li
+                  key={interest.title}
+                  className="interest-line-item reveal-on-scroll"
+                  style={{ '--pop-delay': `${idx * 70 + 50}ms` }}
+                >
                   <div className="interest-line-header">
                     <h4 className="interest-title">{interest.title}</h4>
                     <span className="about-pill soft">{interest.tag}</span>

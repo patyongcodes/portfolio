@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="smartfit-bg" x1="8" y1="10" x2="120" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1CBE59" />
+      <stop offset="52%" stop-color="#56CE4B" />
+      <stop offset="100%" stop-color="#9BE03B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Emerald-to-lime gradient squircle -->
+  <rect width="128" height="128" rx="28" fill="url(#smartfit-bg)" />
+
+  <!-- Upper interlocking geometric S wing -->
+  <path
+    d="M44.5 26H82C84.2 26 86.2 27.1 87.4 29L103.2 54.5C104.8 57.1 102.9 60.5 99.8 60.5H77.2C75 60.5 73 59.4 71.8 57.5L58.8 36.8C57.3 34.4 54 33.7 51.6 35.2C49.2 36.7 48.5 40 50 42.4L61.2 60.2C62.8 62.8 60.9 66.2 57.8 66.2H38.2C36 66.2 34 65.1 32.8 63.2L25.2 51C23.8 48.8 24.1 45.9 26 44L40.2 28C41.3 26.7 42.9 26 44.5 26Z"
+    fill="#FFFFFF"
+  />
+
+  <!-- Lower interlocking geometric S wing -->
+  <path
+    d="M83.5 102H46C43.8 102 41.8 100.9 40.6 99L24.8 73.5C23.2 70.9 25.1 67.5 28.2 67.5H50.8C53 67.5 55 68.6 56.2 70.5L69.2 91.2C70.7 93.6 74 94.3 76.4 92.8C78.8 91.3 79.5 88 78 85.6L66.8 67.8C65.2 65.2 67.1 61.8 70.2 61.8H89.8C92 61.8 94 62.9 95.2 64.8L102.8 77C104.2 79.2 103.9 82.1 102 84L87.8 100C86.7 101.3 85.1 102 83.5 102Z"
+    fill="#FFFFFF"
+  />
+</svg>

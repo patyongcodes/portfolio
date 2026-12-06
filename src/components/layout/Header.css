@@ -17,11 +17,19 @@ html {
   width: 100%;
   padding: 14px 28px;
   background-color: transparent;
-  animation: headerSlideDown 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: headerSlideDown 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.05s backwards;
   transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
               background-color 0.28s ease,
               padding 0.28s ease,
-              border-color 0.28s ease;
+              border-color 0.28s ease,
+              opacity 0.3s ease;
+}
+
+html[data-intro='playing'] .site-header {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0);
+  pointer-events: none;
+  animation: none;
 }
 
 :root[data-theme='dark'] .site-header {

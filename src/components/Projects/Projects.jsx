@@ -7,12 +7,13 @@ import './Projects.css';
 import learnshiftIcon from '../../assets/images/learnshift-icon.webp';
 import learnshiftAppImg from '../../assets/images/learnshift-app.png';
 import learnshiftWebImg from '../../assets/images/learnshift-web.png';
-import sentryIcon from '../../assets/images/sentry-icon.png';
+import sentryIcon from '../../assets/images/sentry-logo.svg';
 import sentryAppImg from '../../assets/images/sentry-app.png';
-import notiqIcon from '../../assets/images/notiq.png';
+import notiqIcon from '../../assets/images/notiq-logo.svg';
 import notiqAppImg from '../../assets/images/notiq-app.png';
-import smartfitIcon from '../../assets/images/smartfit.png';
+import smartfitIcon from '../../assets/images/smartfit-logo.svg';
 import smartfitScreens from '../../assets/images/project2.png';
+import sagipIcon from '../../assets/images/sagip-logo.svg';
 
 const PROJECT_LIST = [
   {
@@ -94,6 +95,7 @@ const PROJECT_LIST = [
     status: 'Ongoing',
     description:
       'An intelligent capital safeguarding platform combining XGBoost payment prediction, NLP response classification, and local LLMs to automate cooperative loan recovery.',
+    icon: sagipIcon,
     previewType: 'sagip-ui',
     techTags: ['Python', 'FastAPI', 'XGBoost', 'Hugging Face', 'PostgreSQL'],
   },
@@ -102,23 +104,12 @@ const PROJECT_LIST = [
 const FILTER_TABS = ['All', 'AI & Mobile', 'AI & Backend', 'Web'];
 
 function BrandMark({ project }) {
-  if (project.id === 'wisespend') {
-    return (
-      <span className="showcase-brand-badge badge-sagip" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 2v4M7 7h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3Z" />
-          <circle cx="9.5" cy="12.5" r="1" fill="currentColor" />
-          <circle cx="14.5" cy="12.5" r="1" fill="currentColor" />
-        </svg>
-      </span>
-    );
-  }
-
   return (
     <img
       src={project.icon}
       alt=""
       className={`showcase-brand-icon ${project.id.startsWith('learnshift') ? 'is-pixel' : ''}`}
+      decoding="async"
     />
   );
 }

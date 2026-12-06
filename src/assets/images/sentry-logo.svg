@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="sentry-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E11838" />
+      <stop offset="55%" stop-color="#C8162D" />
+      <stop offset="100%" stop-color="#96131E" />
+    </linearGradient>
+    <linearGradient id="sentry-car" x1="64" y1="42" x2="64" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D61734" />
+      <stop offset="100%" stop-color="#B31328" />
+    </linearGradient>
+  </defs>
+
+  <!-- Crimson security backdrop -->
+  <rect width="128" height="128" rx="28" fill="url(#sentry-bg)" />
+
+  <!-- Subtle radar pulse rings -->
+  <circle cx="64" cy="64" r="49" stroke="#FFFFFF" stroke-opacity="0.13" stroke-width="1.5" />
+  <circle cx="64" cy="64" r="57" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.2" />
+
+  <!-- Crisp white shield -->
+  <path
+    d="M64 18L99 30.5V62C99 84.8 83.6 100.4 64 109.5C44.4 100.4 29 84.8 29 62V30.5L64 18Z"
+    fill="#FFFFFF"
+  />
+
+  <!-- Front-facing campus vehicle mark -->
+  <path
+    d="M53.5 43.5H74.5L80.5 55.5C83.8 56.4 86 59.4 86 63V71.5C86 74.8 83.5 77.5 80.2 77.8V81.5C80.2 83.7 78.4 85.5 76.2 85.5H73.2C71 85.5 69.2 83.7 69.2 81.5V78H58.8V81.5C58.8 83.7 57 85.5 54.8 85.5H51.8C49.6 85.5 47.8 83.7 47.8 81.5V77.8C44.5 77.5 42 74.8 42 71.5V63C42 59.4 44.2 56.4 47.5 55.5L53.5 43.5Z"
+    fill="url(#sentry-car)"
+  />
+
+  <!-- Angled sensor headlights -->
+  <rect x="47.5" y="59" width="8.5" height="13.5" rx="4.25" transform="rotate(8 51.75 65.75)" fill="#141821" />
+  <rect x="72" y="59" width="8.5" height="13.5" rx="4.25" transform="rotate(-8 76.25 65.75)" fill="#141821" />
+</svg>
