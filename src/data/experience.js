@@ -12,11 +12,11 @@ export const EXPERIENCE_ITEMS = [
     category: 'Hackathon',
     awards: ['Grand Champion', 'Best AI Innovation Award'],
     title: 'Tech Connect: SYNC - AIdeathon',
-    role: 'Lead Full-Stack & AI Engineer',
+    role: 'QA Tester & UI/UX Designer',
     organization: 'Team Paty (LearnShift) • Batangas State University',
     description:
-      'Won Grand Champion and the Best AI Innovation Award by engineering LearnShift, an offline-first mobile and web platform that detects passive doomscrolling on budget smartphones and turns upward swipes into 45-second adaptive, bilingual micro-lessons across Students, Guardians, and Teachers.',
-    highlights: ['React Native & Kotlin', 'Supabase PG17 RLS', 'Gemini AI Tutor', '3,000-Item Bank'],
+      'Won Grand Champion and the Best AI Innovation Award with LearnShift, shaping the UI/UX design across Student, Guardian, and Teacher experiences and leading end-to-end QA testing across mobile flows, bilingual content, and strict three-way privacy boundaries.',
+    highlights: ['UI/UX Design', 'End-to-End QA Testing', 'Playwright & RLS QA', '3-Role User Flows'],
     photoSlots: [
       {
         id: 'slot-1',

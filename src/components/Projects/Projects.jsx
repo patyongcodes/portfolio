@@ -21,7 +21,7 @@ const PROJECT_LIST = [
     brandName: 'LearnShift',
     title: 'LearnShift',
     category: 'AI & Mobile',
-    role: 'Full-Stack, Native & AI Engineer',
+    role: 'QA Tester & UI/UX Designer',
     status: 'Deployed',
     description:
       'An offline-first mobile and web platform that detects passive doomscrolling on budget smartphones and transforms those moments into 45-second adaptive, bilingual micro-lessons across Students, Guardians, and Teachers.',
@@ -35,7 +35,7 @@ const PROJECT_LIST = [
     brandName: 'LearnShift Web',
     title: 'LearnShift Website',
     category: 'Web',
-    role: 'Frontend & Motion Engineer',
+    role: 'QA Tester & UI/UX Designer',
     status: 'Deployed',
     description:
       'Standalone bilingual (English & Filipino) product website for LearnShift featuring an interactive browser doomscroll demo, Isla showcase, and dedicated walkthroughs for students, parents, and teachers.',

@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import certChampion from '../../assets/images/cert-aideathon-champion.jpg';
 import certInnovation from '../../assets/images/cert-aideathon-innovation.jpg';
+import certAiEngineer from '../../assets/images/cert-datacamp-ai-engineer.png';
+import certAiFundamentals from '../../assets/images/cert-datacamp-ai-fundamentals.png';
 import cert1 from '../../assets/images/cert1.png';
 import cert3 from '../../assets/images/cert3.png';
 
@@ -11,7 +13,7 @@ const CERTIFICATIONS_DATA = [
     title: 'Champion: Tech Connect SYNC AIdeathon',
     issuer: 'BatStateU - TNEU',
     award: 'Grand Champion',
-    skills: ['AI Hackathon', 'LearnShift Platform', 'Full-Stack & AI'],
+    skills: ['AI Hackathon', 'LearnShift Platform', 'UI/UX & QA'],
     image: certChampion,
   },
   {
@@ -22,6 +24,22 @@ const CERTIFICATIONS_DATA = [
     award: 'Special Award',
     skills: ['Applied AI', 'Bilingual AI Tutor', 'Adaptive EdTech'],
     image: certInnovation,
+  },
+  {
+    id: 'datacamp-ai-engineer',
+    date: 'Dec 2026',
+    title: 'AI Engineer for Developers Associate',
+    issuer: 'DataCamp',
+    skills: ['AI Engineering', 'LLM Integration', 'Developer AI'],
+    image: certAiEngineer,
+  },
+  {
+    id: 'datacamp-ai-fundamentals',
+    date: 'Dec 2026',
+    title: 'AI Fundamentals',
+    issuer: 'DataCamp',
+    skills: ['Artificial Intelligence', 'Machine Learning', 'Generative AI'],
+    image: certAiFundamentals,
   },
   {
     id: 'ccna-intro-networks',

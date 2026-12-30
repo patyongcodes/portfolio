@@ -145,6 +145,16 @@ export default function ProjectModal({ project, onClose }) {
           <hr className="pmod-divider" />
 
           <section className="pmod-section">
+            <h2 className="pmod-heading">My Role: QA Tester &amp; UI/UX Designer</h2>
+            <ul>
+              <li><strong>Multi-Role UI/UX Design:</strong> Designed clean, distraction-free mobile and web user flows across Student, Guardian, and Teacher interfaces, including the 45-second micro-lesson handoff, Isla landmark progression, and bilingual (EN/FIL) readability on compact screens.</li>
+              <li><strong>End-to-End Quality Assurance:</strong> Verified role-isolation boundaries (130+ live RLS assertions ensuring Guardians never see grades and Teachers never see screen time), desktop/mobile Playwright E2E scenarios, and offline-first sync edge cases on low-RAM Android devices.</li>
+            </ul>
+          </section>
+
+          <hr className="pmod-divider" />
+
+          <section className="pmod-section">
             <h2 className="pmod-heading">Key Engineering &amp; Product Metrics</h2>
             <div className="pmod-table-wrap">
               <table className="pmod-table">
@@ -235,6 +245,16 @@ export default function ProjectModal({ project, onClose }) {
               alt="LearnShift bilingual product website hero"
               className="pmod-preview-image"
             />
+          </section>
+
+          <hr className="pmod-divider" />
+
+          <section className="pmod-section">
+            <h2 className="pmod-heading">My Role: QA Tester &amp; UI/UX Designer</h2>
+            <ul>
+              <li><strong>Product &amp; Interaction Design:</strong> Crafted the bilingual Day/Night visual hierarchy, interactive browser doomscroll demo flow, and dedicated walkthrough layouts for Students, Parents, and Teachers.</li>
+              <li><strong>Cross-Viewport &amp; Localization QA:</strong> Tested responsive breakpoints, English-to-Filipino translation completeness, and Playwright E2E user journeys across desktop and mobile browsers.</li>
+            </ul>
           </section>
 
           <hr className="pmod-divider" />

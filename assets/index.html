@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Patrick Carpio — Software Developer & AI/ML Engineer building intelligent software, full-stack web apps, and cross-platform mobile experiences."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Patrick Carpio | Software Developer &amp; AI/ML Engineer</title>
+
+    <!-- Synchronous FOUC-prevention theme script -->
+    <script>
+      (function () {
+        try {
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+          if (meta) {
+            meta.content = saved === 'dark' || saved === 'light' ? saved : 'light dark';
+          }
+          document.documentElement.setAttribute('data-theme', resolved);
+          document.documentElement.classList.toggle('dark', resolved === 'dark');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-BJsJYqkA.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-tPmZfsh2.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
